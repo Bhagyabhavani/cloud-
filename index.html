@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cloud Storage App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* ---------- Loading Page ---------- */
+    #loadingPage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #ffffff;
+    }
+
+    #loadingPage img {
+      width: 150px;
+    }
+
+    #loadingPage p {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* ---------- Dashboard ---------- */
+    #dashboardPage {
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .search-bar {
+      flex-grow: 1;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 8px 30px 8px 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar span {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      color: gray;
+    }
+
+    .profile-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #999;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #fff;
+      display: flex;
+      justify-content: space-around;
+      border-top: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    .nav-btn {
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .nav-btn i {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* ---------- Login/Signup Page ---------- */
+    #loginPage input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    #loginPage button {
+      padding: 10px 20px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      font-size: 12px;
+      color: blue;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    /* ---------- Profile Page ---------- */
+    #profilePage .info {
+      margin-bottom: 15px;
+    }
+
+    #profilePage .info label {
+      font-weight: bold;
+      display: block;
+    }
+
+    #profilePage .info span {
+      display: block;
+      margin-top: 5px;
+    }
+
+  </style>
+
+  <!-- FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<!-- Page 1: Loading -->
+<div id="loadingPage" class="page active">
+  <img src="https://cdn-icons-png.flaticon.com/512/4140/4140420.png" alt="Cloud Image">
+  <p>Loading...</p>
+</div>
+
+<!-- Page 2: Dashboard -->
+<div id="dashboardPage" class="page">
+  <div class="top-bar">
+    <div class="menu-icon" onclick="alert('Menu clicked')">&#9776;</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search...">
+      <span><i class="fas fa-search"></i></span>
+    </div>
+    <div class="profile-icon" onclick="showPage('profilePage')"></div>
+  </div>
+
+  <div style="margin-top: 100px; text-align: center;">
+    <h2>Welcome to Cloud Storage</h2>
+    <p>Manage your files securely in the cloud.</p>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-btn" onclick="alert('Home')">
+      <i class="fas fa-home"></i>
+      Home
+    </div>
+    <div class="nav-btn" onclick="alert('Files')">
+      <i class="fas fa-folder"></i>
+      Files
+    </div>
+    <div class="nav-btn" onclick="alert('Settings')">
+      <i class="fas fa-cog"></i>
+      Settings
+    </div>
+    <div class="nav-btn" onclick="alert('Share')">
+      <i class="fas fa-share-alt"></i>
+      Share
+    </div>
+  </div>
+</div>
+
+<!-- Page 3: Login/Signup -->
+<div id="loginPage" class="page">
+  <h2>Login / Sign Up</h2>
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <div class="forgot-link">Forgot password?</div>
+  <input type="tel" placeholder="Phone Number">
+  <button onclick="showPage('dashboardPage')">Login</button>
+</div>
+
+<!-- Page 4: Profile -->
+<div id="profilePage" class="page">
+  <h2>Profile</h2>
+  <div class="info">
+    <label>Username:</label>
+    <span>JohnDoe</span>
+  </div>
+  <div class="info">
+    <label>Email:</label>
+    <span>john@example.com</span>
+  </div>
+  <div class="info">
+    <label>Date of Birth:</label>
+    <span>1990-01-01</span>
+  </div>
+  <div class="info">
+    <label>Password:</label>
+    <span>********</span>
+  </div>
+  <div class="info">
+    <label>Storage Used:</label>
+    <span>2.5 GB of 10 GB</span>
+  </div>
+  <button onclick="showPage('dashboardPage')">Back to Dashboard</button>
+</div>
+
+<script>
+  // Simulate loading
+  setTimeout(() => {
+    showPage('loginPage');
+  }, 2000);
+
+  function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+      page.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
